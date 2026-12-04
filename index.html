@@ -1,1 +1,112 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gold & Silver Pakistan</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#101b25;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+background:#172b38;
+padding:25px 15px;
+text-align:center;
+border-bottom:2px solid #d6ad55;
+}
+h1{color:#edc66c}
+header p{color:#b9c5ce}
+main{max-width:600px;margin:25px auto;padding:15px}
+.card{
+background:#1d303d;
+border-radius:14px;
+padding:20px;
+margin-bottom:16px;
+border:1px solid #40505a;
+}
+h2{color:#edc66c}
+.price{font-size:30px;font-weight:bold;margin:12px 0}
+.row{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #40505a;
+}
+small{color:#b9c5ce}
+footer{text-align:center;color:#9eabb4;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>GOLD & SILVER PAKISTAN</h1>
+<p>Daily Pakistan Market Rates</p>
+</header>
+
+<main>
+<div class="card">
+<h2>24K Gold</h2>
+<div class="price" id="gold">Rs. 0</div>
+<small>Per Tola</small>
+</div>
+
+<div class="card">
+<h2>Silver</h2>
+<div class="price" id="silver">Rs. 0</div>
+<small>Per Tola</small>
+</div>
+
+<div class="card">
+<h2>Gold Rates</h2>
+<div class="row"><span>22K Gold</span><b id="g22">Rs. 0</b></div>
+<div class="row"><span>21K Gold</span><b id="g21">Rs. 0</b></div>
+<div class="row"><span>18K Gold</span><b id="g18">Rs. 0</b></div>
+</div>
+
+<div class="card">
+<h2>Market Information</h2>
+<div class="row">
+<span>Last Updated</span>
+<b id="updated">Not updated</b>
+</div>
+</div>
+</main>
+
+<footer>Gold & Silver Pakistan</footer>
+
+<script>
+const rates = {
+gold: 0,
+silver: 0,
+g22: 0,
+g21: 0,
+g18: 0,
+updated: "Not updated"
+};
+
+document.getElementById("gold").textContent =
+"Rs. " + rates.gold.toLocaleString("en-PK");
+
+document.getElementById("silver").textContent =
+"Rs. " + rates.silver.toLocaleString("en-PK");
+
+document.getElementById("g22").textContent =
+"Rs. " + rates.g22.toLocaleString("en-PK");
+
+document.getElementById("g21").textContent =
+"Rs. " + rates.g21.toLocaleString("en-PK");
+
+document.getElementById("g18").textContent =
+"Rs. " + rates.g18.toLocaleString("en-PK");
+
+document.getElementById("updated").textContent = rates.updated;
+</script>
+
+</body>
+  </html>
+  
