@@ -1,112 +1,115 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gold & Silver Pakistan</title>
+<title>Gold Jewellers Pakistan</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#101b25;
-color:white;
-font-family:Arial,sans-serif;
-}
-header{
-background:#172b38;
-padding:25px 15px;
-text-align:center;
-border-bottom:2px solid #d6ad55;
-}
-h1{color:#edc66c}
-header p{color:#b9c5ce}
-main{max-width:600px;margin:25px auto;padding:15px}
-.card{
-background:#1d303d;
-border-radius:14px;
-padding:20px;
-margin-bottom:16px;
-border:1px solid #40505a;
-}
-h2{color:#edc66c}
-.price{font-size:30px;font-weight:bold;margin:12px 0}
-.row{
-display:flex;
-justify-content:space-between;
-padding:12px 0;
-border-bottom:1px solid #40505a;
-}
-small{color:#b9c5ce}
-footer{text-align:center;color:#9eabb4;padding:25px}
+body{margin:0;background:#101820;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 10px;background:#172633;border-bottom:3px solid #d6ad45}
+h1{color:#e9c45b;margin:5px}
+.subtitle{color:#ddd}
+.container{max-width:850px;margin:20px auto;padding:12px}
+.card{background:#1c2b38;padding:18px;margin:14px 0;border-radius:12px;border:1px solid #b9943d}
+h2{color:#e9c45b;margin-top:0}
+.rate{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #42515d}
+.value{color:#f3d477;font-weight:bold}
+button{background:#d6ad45;color:#101820;border:0;padding:12px 18px;border-radius:7px;font-weight:bold;margin:5px;cursor:pointer}
+input{width:100%;box-sizing:border-box;padding:12px;margin:6px 0 12px;border-radius:6px;border:1px solid #aaa}
+#admin{display:none}
+footer{text-align:center;padding:25px;color:#bbb;font-size:13px}
+.small{font-size:13px;color:#bbb}
 </style>
 </head>
 <body>
-
 <header>
-<h1>GOLD & SILVER PAKISTAN</h1>
-<p>Daily Pakistan Market Rates</p>
+<h1>GOLD JEWELLERS</h1>
+<div class="subtitle">Pakistan Gold & Silver Rates</div>
 </header>
 
-<main>
+<div class="container">
 <div class="card">
-<h2>24K Gold</h2>
-<div class="price" id="gold">Rs. 0</div>
-<small>Per Tola</small>
+<h2>Pakistan Gold Rates</h2>
+<div class="rate">Gold 24K / Tola <span class="value" id="g24t">0</span></div>
+<div class="rate">Gold 24K / Gram <span class="value" id="g24g">0</span></div>
+<div class="rate">Gold 22K / Tola <span class="value" id="g22t">0</span></div>
+<div class="rate">Gold 22K / Gram <span class="value" id="g22g">0</span></div>
 </div>
 
 <div class="card">
-<h2>Silver</h2>
-<div class="price" id="silver">Rs. 0</div>
-<small>Per Tola</small>
+<h2>Pakistan Silver Rates</h2>
+<div class="rate">Silver / Tola <span class="value" id="st">0</span></div>
+<div class="rate">Silver / Gram <span class="value" id="sg">0</span></div>
 </div>
 
 <div class="card">
-<h2>Gold Rates</h2>
-<div class="row"><span>22K Gold</span><b id="g22">Rs. 0</b></div>
-<div class="row"><span>21K Gold</span><b id="g21">Rs. 0</b></div>
-<div class="row"><span>18K Gold</span><b id="g18">Rs. 0</b></div>
+<h2>International Market</h2>
+<div class="rate">Gold XAU/USD <span class="value" id="xau">0</span></div>
+<div class="rate">Silver XAG/USD <span class="value" id="xag">0</span></div>
 </div>
 
 <div class="card">
 <h2>Market Information</h2>
-<div class="row">
-<span>Last Updated</span>
-<b id="updated">Not updated</b>
+<p>Last Updated: <span id="updated">Not updated</span></p>
+<p class="small">Rates are manually entered and may differ between cities and jewellers.</p>
 </div>
-</div>
-</main>
 
-<footer>Gold & Silver Pakistan</footer>
+<div class="card">
+<h2>Admin Panel</h2>
+<button onclick="login()">Open Admin Panel</button>
+<div id="admin">
+<label>Gold 24K per Tola (PKR)</label><input id="i_g24t" type="number">
+<label>Gold 24K per Gram (PKR)</label><input id="i_g24g" type="number">
+<label>Gold 22K per Tola (PKR)</label><input id="i_g22t" type="number">
+<label>Gold 22K per Gram (PKR)</label><input id="i_g22g" type="number">
+<label>Silver per Tola (PKR)</label><input id="i_st" type="number">
+<label>Silver per Gram (PKR)</label><input id="i_sg" type="number">
+<label>International Gold XAU/USD</label><input id="i_xau" type="number">
+<label>International Silver XAG/USD</label><input id="i_xag" type="number">
+<button onclick="saveRates()">Save Rates</button>
+<button onclick="document.getElementById('admin').style.display='none'">Close</button>
+</div>
+</div>
+</div>
+
+<footer>
+Disclaimer: Gold Jewellers provides information for general purposes only.
+We are not responsible for transactions, losses, or differences in market prices.
+Please verify rates with your local Sarafa Bazaar before making any transaction.
+</footer>
 
 <script>
-const rates = {
-gold: 0,
-silver: 0,
-g22: 0,
-g21: 0,
-g18: 0,
-updated: "Not updated"
-};
+const keys=["g24t","g24g","g22t","g22g","st","sg","xau","xag"];
 
-document.getElementById("gold").textContent =
-"Rs. " + rates.gold.toLocaleString("en-PK");
+function showRates(){
+keys.forEach(k=>{
+document.getElementById(k).textContent=localStorage.getItem(k)||"0";
+});
+document.getElementById("updated").textContent=
+localStorage.getItem("updated")||"Not updated";
+}
 
-document.getElementById("silver").textContent =
-"Rs. " + rates.silver.toLocaleString("en-PK");
+function login(){
+let p=prompt("Enter Admin Password");
+if(p==="Gold@2026"){
+document.getElementById("admin").style.display="block";
+keys.forEach(k=>{
+document.getElementById("i_"+k).value=localStorage.getItem(k)||"";
+});
+}else if(p!==null){alert("Incorrect Password");}
+}
 
-document.getElementById("g22").textContent =
-"Rs. " + rates.g22.toLocaleString("en-PK");
-
-document.getElementById("g21").textContent =
-"Rs. " + rates.g21.toLocaleString("en-PK");
-
-document.getElementById("g18").textContent =
-"Rs. " + rates.g18.toLocaleString("en-PK");
-
-document.getElementById("updated").textContent = rates.updated;
+function saveRates(){
+keys.forEach(k=>{
+localStorage.setItem(k,document.getElementById("i_"+k).value||"0");
+});
+localStorage.setItem("updated",new Date().toLocaleString());
+showRates();
+alert("Rates saved on this browser");
+}
+showRates();
 </script>
-
 </body>
   </html>
-
 
